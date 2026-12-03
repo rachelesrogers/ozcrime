@@ -185,7 +185,10 @@ age_totals <- tidy_victims_table_11 %>%
   mutate(unknown_age_total = overall_total - aged_total)
 
 
-totals <- tidy_victims_table_11 %>% filter(age == "Total") 
+tidy_table_11_w_unknown <- age_totals %>% 
+  select(year, state, offence, sex, unknown_age_total) %>%
+  mutate(age="Unknown") %>% 
+  rename(number = unknown_age_total) %>% rbind(tidy_victims_table_11)
 
 
 
