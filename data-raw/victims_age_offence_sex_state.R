@@ -177,10 +177,9 @@ table_11 <- victims$`Table 11`
 
 tidy_victims_table_11 <- tidy_victims_age(table_11)
 
-age_totals2 <- tidy_victims_table_11 %>%
+age_totals <- tidy_victims_table_11 %>%
   group_by(year, state, offence, sex) %>% 
   summarize(aged_total = sum(ifelse(!age %in% c("Total", "18+", "0-9", "10-17"), number, NA), na.rm=TRUE),
-            aged_rate = mean(ifelse(!age %in% c("Total", "18+", "0-9", "10-17"), rate, NA), na.rm=TRUE),
             overall_total = sum(ifelse(age == "Total", number, NA), na.rm=TRUE),
             overall_rate = sum(ifelse(age == "Total", rate, NA), na.rm=TRUE)) %>%
   mutate(unknown_age_total = overall_total - aged_total)
